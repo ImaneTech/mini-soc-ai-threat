@@ -1,0 +1,57 @@
+<!--
+  Règles locales Wazuh (PLACEHOLDER) — projet mini-soc-ai-threat
+  À adapter avec les ID exacts (100xxx), champs Sysmon/Windows et IDs MITRE ATT&CK confirmés dans le lab.
+-->
+<group name="local,mini-soc-ai-threat,">
+
+  <!--
+    RÈGLE 1 (PLACEHOLDER) : Détection de fréquence anormale (reconnaissance rapide)
+    Rôle : Alerter lorsqu'une même source génère un nombre élevé d'événements/requêtes dans un court laps de temps.
+    ID à définir : 100xxx (ex. 100101)
+    MITRE ID à confirmer : T1110.001 / TA0043 (Reconnaissance)
+  -->
+  <!--
+  <rule id="100xxx" level="8" frequency="20" timeframe="10">
+    <if_matched_sid>...</if_matched_sid>
+    <same_source_ip />
+    <description>Reconnaissance à fréquence anormale détectée depuis $(srcip)</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+  </rule>
+  -->
+
+  <!--
+    RÈGLE 2 (PLACEHOLDER) : Corrélation certutil + effacement du journal Security (Event ID 1102)
+    Rôle : Corréler l'exécution suspecte de certutil.exe (Sysmon) suivie d'un effacement du journal Security Windows (1102).
+    ID à définir : 100xxx (ex. 100102)
+    MITRE ID à confirmer : T1105 (Ingress Tool Transfer) et T1070.001 (Clear Windows Event Logs)
+  -->
+  <!--
+  <rule id="100xxx" level="12" timeframe="120">
+    <if_sid>...</if_sid>
+    <if_matched_sid>...</if_matched_sid>
+    <same_field>win.system.computer</same_field>
+    <description>Corrélation critique : utilisation de certutil suivie d'un effacement du journal Security (Event ID 1102)</description>
+    <mitre>
+      <id>T1105</id>
+      <id>T1070.001</id>
+    </mitre>
+  </rule>
+  -->
+
+  <!--
+    RÈGLE 3 (PLACEHOLDER) : Exclusion niveau 0 pour faux positif documenté
+    Rôle : Supprimer l'alerte générée par le script d'administration légitime identifié lors de l'Acte 4.
+    ID à définir : 100xxx (ex. 100103)
+    MITRE ID : N/A (faux positif documenté)
+  -->
+  <!--
+  <rule id="100xxx" level="0">
+    <if_sid>...</if_sid>
+    <field name="win.eventdata.commandLine">...</field>
+    <description>Exclusion : script d'administration légitime (faux positif documenté)</description>
+  </rule>
+  -->
+
+</group>

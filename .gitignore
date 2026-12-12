@@ -1,0 +1,9 @@
+*.ova
+*.vmdk
+*.vmx
+.vagrant/
+*.log
+.env
+*.pem
+*.key
+node_modules/
